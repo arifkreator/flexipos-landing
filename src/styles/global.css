@@ -1,0 +1,64 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #0F1B2D;
+  --color-paper: #FBFAF7;
+  --color-brand: #2148C0;
+  --color-lime: #16A06A;
+  --color-mist: #EAEDF3;
+  --color-slate: #5A6477;
+
+  --font-display: 'Sora', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  /* tepi struk bergerigi (signature) */
+  .receipt-edge {
+    -webkit-mask:
+      radial-gradient(8px at 8px 50%, transparent 98%, #000) left / 1px 16px repeat-y,
+      radial-gradient(8px at calc(100% - 8px) 50%, transparent 98%, #000) right / 1px 16px repeat-y,
+      linear-gradient(#000, #000) padding-box;
+    mask:
+      radial-gradient(8px at 8px 50%, transparent 98%, #000) left / 1px 16px repeat-y,
+      radial-gradient(8px at calc(100% - 8px) 50%, transparent 98%, #000) right / 1px 16px repeat-y,
+      linear-gradient(#000, #000) padding-box;
+  }
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-xl bg-brand px-5 py-3 font-display
+      text-sm font-semibold text-white transition hover:bg-ink focus-visible:outline focus-visible:outline-2
+      focus-visible:outline-offset-2 focus-visible:outline-brand;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-xl border border-ink/15 px-5 py-3
+      font-display text-sm font-semibold text-ink transition hover:border-ink/40
+      focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand;
+  }
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.18em] text-lime;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}

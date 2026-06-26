@@ -1,0 +1,89 @@
+---
+// src/pages/harga.astro
+import Base from '../layouts/Base.astro';
+import { products, pricingNote } from '../content/pricing';
+import { site } from '../content/site';
+---
+<Base title="Harga" description="Langganan FlexiPOS: paket Basic (POS + IMEI + Resto) dan Add Module (Accounting + Trading), dari bulanan sampai lifetime.">
+  <section class="container-page py-16">
+    <p class="eyebrow">Harga</p>
+    <h1 class="mt-3 max-w-2xl text-4xl font-extrabold sm:text-5xl">Pilih durasi yang pas, hemat lebih banyak.</h1>
+    <p class="mt-4 max-w-xl text-lg text-slate">
+      Mulai dari Basic untuk operasi harian, lalu tambahkan modul Accounting + Trading saat dibutuhkan.
+      Semakin panjang durasinya, semakin hemat.
+    </p>
+  </section>
+
+  <section class="container-page space-y-8 pb-8">
+    {products.map((product) => (
+      <article class="rounded-2xl border border-ink/10 bg-white p-7 md:p-9">
+        <div class="grid gap-8 lg:grid-cols-[1fr_1.4fr]">
+          <!-- Sisi kiri: identitas produk + isi -->
+          <div>
+            <h2 class="font-display text-2xl font-bold">{product.name}</h2>
+            <p class="mt-2 text-slate">{product.blurb}</p>
+            {product.note && (
+              <p class="mt-3 inline-flex rounded-lg bg-mist px-3 py-1.5 text-xs font-medium text-slate">{product.note}</p>
+            )}
+            <ul class="mt-5 space-y-2.5 text-sm">
+              {product.includes.map((item) => (
+                <li class="flex items-start gap-2">
+                  <svg class="mt-0.5 h-4 w-4 flex-none text-lime" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            {product.bonus && (
+              <div class="mt-5 flex items-start gap-3 rounded-xl border border-lime/30 bg-lime/10 p-4">
+                <svg class="mt-0.5 h-5 w-5 flex-none text-lime" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/>
+                </svg>
+                <p class="text-sm font-medium text-ink">{product.bonus}</p>
+              </div>
+            )}
+          </div>
+
+          <!-- Sisi kanan: daftar durasi + harga -->
+          <div>
+            <div class="grid gap-3 sm:grid-cols-2">
+              {product.durations.map((d) => (
+                <div
+                  class:list={[
+                    'relative rounded-xl border p-4 transition',
+                    d.best ? 'border-brand bg-brand/5' : 'border-ink/10 bg-paper',
+                  ]}
+                >
+                  {d.best && (
+                    <span class="absolute -top-2.5 left-4 rounded-full bg-brand px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white">Paling hemat</span>
+                  )}
+                  <p class="font-display font-bold">{d.label}</p>
+                  <div class="mt-2 flex items-baseline gap-2">
+                    <span class="font-mono text-xl font-bold text-ink">{d.promo}</span>
+                    <span class="font-mono text-sm text-slate line-through decoration-red-400/70">{d.normal}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <a href={product.href} class="btn-primary mt-5 w-full sm:w-auto" target="_blank" rel="noopener noreferrer">{product.cta}</a>
+          </div>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <p class="container-page pb-4 text-center text-sm text-slate">{pricingNote}</p>
+
+  <section class="container-page pb-16">
+    <div class="rounded-3xl bg-mist/50 px-8 py-12 text-center">
+      <h2 class="text-2xl font-bold sm:text-3xl">Masih bingung pilih yang mana?</h2>
+      <p class="mx-auto mt-3 max-w-lg text-slate">Ceritakan kebutuhan bisnismu, kami bantu pilihkan kombinasi yang pas.</p>
+      <div class="mt-7 flex flex-wrap justify-center gap-3">
+        <a href="https://wa.me/6287874399055?text=Hallo,%20aku%20tertarik%20untuk%20menggunakan%20FlexiPOS,%20bisa%20bantu%20aku%20untuk%20memberikan%20demo%20trial%20akun%20nya%3F"
+            class="btn-primary"
+            target="_blank"
+            rel="noopener noreferrer">Coba gratis</a>
+        <a href="/kontak" class="btn-ghost">Hubungi kami</a>
+      </div>
+    </div>
+  </section>
+</Base>

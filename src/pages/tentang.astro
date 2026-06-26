@@ -1,0 +1,58 @@
+---
+// src/pages/tentang.astro
+import Base from '../layouts/Base.astro';
+import { site } from '../content/site';
+---
+<Base title="Tentang" description="Kisah di balik FlexiPOS — sistem POS yang dibangun untuk operasi bisnis Indonesia yang sebenarnya.">
+  <section class="container-page py-16">
+    <p class="eyebrow">Tentang</p>
+    <h1 class="mt-3 max-w-3xl text-4xl font-extrabold sm:text-5xl">
+      Dibangun dari kebutuhan nyata, bukan teori.
+    </h1>
+
+    <div class="mt-10 grid gap-10 lg:grid-cols-[1.4fr_1fr]">
+      <div class="space-y-5 text-lg text-slate">
+        <p>
+          FlexiPOS lahir dari satu pengamatan sederhana: banyak pemilik usaha memakai
+          satu aplikasi untuk kasir, aplikasi lain untuk stok, dan spreadsheet terpisah
+          untuk pembukuan — lalu menghabiskan waktu menyamakan angka di antaranya.
+        </p>
+        <p>
+          Kami percaya transaksi, stok, dan akuntansi adalah satu cerita yang sama.
+          Karena itu FlexiPOS menyatukannya: satu penjualan langsung memperbarui stok
+          dan membentuk jurnal akuntansi, tanpa input ganda.
+        </p>
+        <p>
+          Hasilnya adalah sistem yang ringan untuk dipakai sehari-hari di kasir,
+          tapi cukup serius untuk menghasilkan laporan keuangan yang bisa dipertanggungjawabkan.
+        </p>
+      </div>
+
+      <aside class="rounded-2xl border border-ink/10 bg-white p-7">
+        <h2 class="font-display text-lg font-bold">Prinsip kami</h2>
+        <ul class="mt-4 space-y-4 text-sm">
+          <li>
+            <span class="font-semibold">Satu sumber kebenaran.</span>
+            <span class="text-slate"> Data tidak diketik dua kali di tempat berbeda.</span>
+          </li>
+          <li>
+            <span class="font-semibold">Rapi tanpa rumit.</span>
+            <span class="text-slate"> Pembukuan benar, tapi kasir tetap cepat.</span>
+          </li>
+          <li>
+            <span class="font-semibold">Tumbuh bersama bisnis.</span>
+            <span class="text-slate"> Dari satu toko sampai banyak cabang.</span>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="container-page pb-16">
+    <div class="rounded-3xl bg-mist/40 px-8 py-12 text-center">
+      <h2 class="text-2xl font-bold sm:text-3xl">Punya pertanyaan atau masukan?</h2>
+      <p class="mx-auto mt-3 max-w-lg text-slate">Kami senang mendengar dari kamu.</p>
+      <a href="/kontak" class="btn-primary mt-7">Hubungi kami</a>
+    </div>
+  </section>
+</Base>

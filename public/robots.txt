@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://flexi-pos.com/sitemap-index.xml
